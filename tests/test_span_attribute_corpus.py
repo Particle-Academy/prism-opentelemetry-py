@@ -236,7 +236,8 @@ def exception_event(error: BaseException | None, marker: str) -> dict[str, Any]:
 
 
 def case_of(case_id: str) -> dict[str, Any]:
-    return next(entry for entry in CORPUS["cases"] if entry["id"] == case_id)
+    case: dict[str, Any] = next(entry for entry in CORPUS["cases"] if entry["id"] == case_id)
+    return case
 
 
 def rate_limit_attributes_of(attributes: dict[str, Any]) -> dict[str, Any]:
